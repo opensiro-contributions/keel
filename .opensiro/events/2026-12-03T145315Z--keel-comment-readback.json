@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-03T145315Z--keel-comment-readback",
+  "recorded_at": "2026-12-03T14:53:15Z",
+  "actor": "ChatGPT (explicit owner-directed comment via Siro VM)",
+  "kind": "COMMENT_READBACK_VERIFIED",
+  "decision": "EXACT_MATCH",
+  "case_id": "s4-model-trial-adaptation-20261125",
+  "original_comment_url": "https://github.com/agent-sh/keel/issues/1#issuecomment-7382142741",
+  "body_sha256": "976960c839cfe85b88edb3697f7d0424d628d99733e8c634f78b0a4de260253d",
+  "publisher": "xLagerFeuer",
+  "approved_case_ref": "2213be589b2e785d09d2ebfaa5da5eb71f95b884",
+  "prepost_source_head": "426f754e35575186945c514f8893518aaa5dc956",
+  "evidence_urls": [
+    "https://github.com/agent-sh/keel/issues/1#issuecomment-7382142741",
+    "https://github.com/opensiro-contributions/keel/commit/2213be589b2e785d09d2ebfaa5da5eb71f95b884"
+  ],
+  "next_action": "Observe maintainer feedback; no implementation or automatic reply."
+}
