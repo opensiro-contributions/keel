@@ -28,27 +28,31 @@ A = autonomous owner; C = developer-composable path; P = parent-governed; A(P)/C
 
 **Priority rationale:** S4 has existing evidence and a specific missing future effect. Other functions do not need mandatory conversion.
 **Deliberate exclusions / methodology challenge:** Owner settings remain parent-owned; experiments explicitly avoid kept switches. Historical grade is not current classification.
-**Contributor / maintainer interests:** NOT_STATED.
+**Contributor / maintainer interests:** [Maintainer response](https://github.com/agent-sh/keel/issues/1#issuecomment-7352866111) reserves trial initiation and durable adoption to the owner; requires concrete workload, baseline comparison and demonstrated isolation need. Issue #1 closed not planned. [Owner follow-up](https://github.com/agent-sh/keel/issues/1#issuecomment-7381278699) requests review of the revised direction.
 ## 2. Selected construction hypothesis and operator outcome
 **Target transition:** S4=— -> S4=C
+
+[Index #3738](https://github.com/opensiro/vsm-harness-index/issues/3738) OPEN: S4=P is a hypothesis, not an accepted grade. Preserve historical S4=— -> S4=C as canonical C construction target; if P is established, preserve independent manual mode and investigate S4=P -> S4=C(P) as optional configuration.
 **Function-specific disturbance:** Provider lists a new model after baseline.
-**Proposed C capability (P0):** Optional developer-composed reader-model adaptation using discovery, guarded trial, frozen report, scoped adoption into the existing reader tier and later read receipts.
-**Best native operator alternative:** Start reader trial, inspect report, manually edit the existing reader tier.
+**Proposed C capability (P0):** Optional developer-composed reader-model adaptation using discovery, guarded trials, frozen reports, a persistent consumer-scoped preference and later read receipts; no global reader-tier mutation.
+**Best native operator alternative:** Start reader trial, inspect report, manually edit the existing reader tier; compare isolated manual selection for the same consumer before delegation.
 **Expected user benefit:** Hypothetical scoped delegation of when to test/adopt and actual future read without broad settings rights.
-**Architectural sufficiency argument:** Existing discovery and guarded experiment reused; developer actor makes lawful choices; existing reader-tier preference and actual feedback close future adaptation.
+**Architectural sufficiency argument:** Existing discovery and guarded experiment reused; developer actor makes lawful choices; consumer-specific preference and actual feedback close future adaptation.
 ## 3. Existing native work versus missing construction
-**Track A — native coverage:** [src/providers/first-seen.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/providers/first-seen.ts), [src/server/routes/model-trials.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/server/routes/model-trials.ts), [src/admin/experiments.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/admin/experiments.ts), [src/admin/experiment-report.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/admin/experiment-report.ts), [src/engine/readers.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/engine/readers.ts); original all-state Issue/PR queries empty. [Reader tier](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/engine/agent-defaults.ts), [tier routing](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/engine/tiers.ts) and [owner import](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/server/routes/tiers.ts) already cover persistent manual preference and model-generated owner-reviewed tier import; no new tier proposed.
-**Track B — independent on-top C construction:** typed candidate/report callbacks, scoped selection and adoption/revert, actual later read feedback.
+**Track A — native coverage:** [src/providers/first-seen.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/providers/first-seen.ts), [src/server/routes/model-trials.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/server/routes/model-trials.ts), [src/admin/experiments.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/admin/experiments.ts), [src/admin/experiment-report.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/admin/experiment-report.ts), [src/engine/readers.ts](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/engine/readers.ts); historical all-state queries empty before publication; original #1 closed not planned. [Reader tier](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/engine/agent-defaults.ts), [tier routing](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/engine/tiers.ts) and [owner import](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/src/server/routes/tiers.ts) already cover persistent manual preference and model-generated owner-reviewed tier import; no new tier proposed.
+Current HEAD 426f754e35575186945c514f8893518aaa5dc956: [model trial](https://github.com/agent-sh/keel/blob/426f754e35575186945c514f8893518aaa5dc956/src/engine/model-trial.ts) temporary tree-scoped selection; [experiment assignment](https://github.com/agent-sh/keel/blob/426f754e35575186945c514f8893518aaa5dc956/src/admin/experiments.ts#L426-L454) repository filter; [reader outcomes](https://github.com/agent-sh/keel/blob/426f754e35575186945c514f8893518aaa5dc956/src/engine/readers.ts) feedback. [Agent spawn](https://github.com/agent-sh/keel/blob/426f754e35575186945c514f8893518aaa5dc956/src/automation/agents.ts#L1095-L1144) supports explicit model and named tiers, not necessarily every compiled-read subcall. Existing composition: manual scoped agent selection and temporary role trials partly available; durable consumer-specific reader decision authority and feedback not established by reviewed paths. Equivalent native composition would falsify proposal.
+
+**Track B — independent on-top C construction:** typed candidate/report callbacks, consumer-scoped selection and adoption/revert, actual later read feedback.
 | C link | Native | Proposed |
 | --- | --- | --- |
 | Novelty and trial | listing, manual trial | actor starts or defers |
-| Durable future effect | frozen report; manual settings | adopt or retain the existing reader tier, only for authorized read-only consumers |
+| Durable future effect | frozen report; manual settings | adopt or retain preference for one authorized consumer; shared tier unchanged |
 | Rights and feedback | eligibility, guard | owner envelope, rollback and later receipt |
 **Distinctness and falsifier:** Existing equivalent first-party scoped closure or no actual downstream effect refutes the proposal.
 ## 4. Priorities and minimum sufficient result
-- **P0:** Optional developer-composed reader-model adaptation using discovery, guarded trial, frozen report, scoped adoption into the existing reader tier and later read receipts.
-- **P1:** Owner-defined model/provider and spend envelope, reader-specific quality guard, durable scoped reader-tier update and receipts.
-- **P2:** NONE; other model roles remain outside scope.
+- **P0:** Optional developer-composed reader-model adaptation using discovery, guarded trials, frozen reports, a persistent consumer-scoped preference and later read receipts; no global reader-tier mutation.
+- **P1:** Owner-defined consumer/model/provider and spend envelope, reader-specific quality guard, isolated preference and actual-model/fallback receipts.
+- **P2:** preserve parent mode if established; optional C(P) configuration; other roles outside scope.
 **Proposed C-sufficiency verdict:** PROPOSED_C_SUFFICIENT, not shipped.
 ## 5. Proposed acceptance and stop gates
 **Future positive test:** New reader candidate, actor starts trial, frozen quality/cost report, adopts and real later read uses it with receipt.
@@ -60,13 +64,13 @@ A = autonomous owner; C = developer-composable path; P = parent-governed; A(P)/C
 **Profile / Skills:** No rule change; separate reassessment if justified.
 **Domain fork:** Optional MIT experiment after authorization.
 ## 7. Cost hypothesis
-Matched quality/spend/operator and engineering costs, NOT_MEASURED.
+Compare A shared owner-selected reader tier, B isolated manually selected reader model for the same recurring read-only codebase-change workload, C delegated adaptation under owner-defined policy. Match tasks, accuracy, coverage, cost, fallback frequency and operator time; stop if B suffices or C adds no meaningful benefit. Scenario HYPOTHETICAL; no actual demand or measured isolation benefit. Cost status NOT_MEASURED.
 ## 8. Decision / handoff
 **Proposal-stage decision:** GO
 **Research disposition:** NEEDS_EVIDENCE
 **Decision reason / next permitted step:** Credible bounded design; no tests, demand or measured savings. Maintainers decide adoption.
 **Agent/developer handoff:** [constructor-sufficiency.md](constructor-sufficiency.md) and [roadmap.md](roadmap.md).
-**Rights and publication:** MIT [license](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/LICENSE); inherited [CONTRIBUTING](https://github.com/agent-sh/.github/blob/0011d30037ea379c7392cf7379be021d3365b8b7/CONTRIBUTING.md) welcomes responsible AI-assisted contributions; [Feature Request](https://github.com/agent-sh/.github/blob/0011d30037ea379c7392cf7379be021d3365b8b7/.github/ISSUE_TEMPLATE/feature.yml) requires Problem and Proposed solution, Alternatives considered optional. No CLA/DCO requirement found in reviewed files. Bounded all-state Issue/PR queries empty. Fork verified parent and admin/push, Issues disabled. Owner-directed roadmap bootstrap ACTIVE/ALLOW; not public consent. No public fork or original Issue/PR; separate exact approval required.
+**Rights and publication:** MIT [license](https://github.com/agent-sh/keel/blob/205a848360f4339b0fd3e45e5bfc3b6151ebc9fb/LICENSE); inherited [CONTRIBUTING](https://github.com/agent-sh/.github/blob/0011d30037ea379c7392cf7379be021d3365b8b7/CONTRIBUTING.md) welcomes responsible AI-assisted contributions; [Feature Request](https://github.com/agent-sh/.github/blob/0011d30037ea379c7392cf7379be021d3365b8b7/.github/ISSUE_TEMPLATE/feature.yml) requires Problem and Proposed solution, Alternatives considered optional. No CLA/DCO requirement found in reviewed files. Historical all-state queries empty before publication; original #1 is now closed not planned. Fork verified parent and admin/push, Issues disabled. Owner-directed roadmap bootstrap ACTIVE/ALLOW; not public consent. No public fork Issue or PR; original Issue closed not planned; separate exact approval required for follow-up.
 **AI disclosure:** AI-assisted, no native tests or independent human review claimed.
 
-**Original Issue publication:** https://github.com/agent-sh/keel/issues/1 — OPEN; [publication receipt](publication-receipt.md). PLAN_ONLY and unpublished fork-local draft status refer to the internal proposal, not the published original Issue.
+**Original Issue publication:** https://github.com/agent-sh/keel/issues/1 — CLOSED (not planned; 2026-12-02); [publication receipt](publication-receipt.md). PLAN_ONLY and unpublished fork-local draft status refer to the internal proposal, not the published original Issue.
